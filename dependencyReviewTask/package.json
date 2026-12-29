@@ -13,7 +13,7 @@
     },
     "dependencies": {
         "azure-devops-node-api": "^17.0.1",
-        "azure-pipelines-task-lib": "^5.282.0"
+        "azure-pipelines-task-lib": "^5.285.0"
     },
     "devDependencies": {
         "@types/node": "^26",
