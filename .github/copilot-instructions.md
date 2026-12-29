@@ -126,7 +126,7 @@ Releases are fully automated via the `release.yml` GitHub Actions workflow. To p
    - Publishes the `.vsix` to the Azure DevOps Marketplace using Marketplace Trusted Publishing (OIDC) — no PAT required
    - Creates a GitHub Release with the `.vsix` attached and auto-generated release notes
 
-> **Note:** Publishing uses Marketplace Trusted Publishing (OIDC). The `RobBos` publisher must have a Trusted Publishing policy configured in the [Marketplace publisher management portal](https://marketplace.visualstudio.com/manage) that trusts this repository (`rajbos/GHAzDo-widget`) and the `release.yml` workflow file. The job requires `id-token: write` permission. No `MARKETPLACE_TOKEN` secret is needed.
+> **Note:** Publishing in `release.yml` uses Marketplace Trusted Publishing (OIDC). The `RobBos` publisher must have a Trusted Publishing policy configured in the [Marketplace publisher management portal](https://marketplace.visualstudio.com/manage) that trusts this repository (`rajbos/GHAzDo-widget`) and the `release.yml` workflow file. The job requires `id-token: write` permission. No `MARKETPLACE_TOKEN` secret is needed for `release.yml`. However, `.github/workflows/handle-versioning-across-branches.yml` still uses `MARKETPLACE_TOKEN` (PAT with `Marketplace (Acquire)` scope) for `tfx extension show` — keep that secret until that workflow is migrated.
 
 ## Development Workflow
 
