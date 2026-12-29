@@ -123,10 +123,10 @@ Releases are fully automated via the `release.yml` GitHub Actions workflow. To p
 3. **The `release.yml` workflow triggers automatically** and:
    - Installs dependencies and builds the TypeScript pipeline task
    - Packages the extension with `--rev-version` (auto-increments the patch revision in `vss-extension.json`)
-   - Publishes the `.vsix` to the Azure DevOps Marketplace using the `MARKETPLACE_TOKEN` secret
+   - Publishes the `.vsix` to the Azure DevOps Marketplace using Marketplace Trusted Publishing (OIDC) — no PAT required
    - Creates a GitHub Release with the `.vsix` attached and auto-generated release notes
 
-> **Note:** The `MARKETPLACE_TOKEN` secret must be configured in the repository settings with Marketplace (Acquire) and Marketplace (Publish) scopes.
+> **Note:** Publishing uses Marketplace Trusted Publishing (OIDC). The `RobBos` publisher must have a Trusted Publishing policy configured in the [Marketplace publisher management portal](https://marketplace.visualstudio.com/manage) that trusts this repository (`rajbos/GHAzDo-widget`) and the `release.yml` workflow file. The job requires `id-token: write` permission. No `MARKETPLACE_TOKEN` secret is needed.
 
 ## Development Workflow
 

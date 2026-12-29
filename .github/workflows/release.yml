@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write  # OIDC token for Azure DevOps Marketplace Trusted Publishing
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
@@ -54,17 +55,17 @@ jobs:
       - name: Package extension (increment revision)
         run: npx tfx extension create --manifest-globs vss-extension.json --rev-version
 
+      # Marketplace Trusted Publishing (OIDC): no PAT. The RobBos publisher has a policy
+      # trusting this repository + this workflow file (no environment).
+      # Renaming this file breaks publishing until the policy is updated to match.
       - name: Publish to Azure DevOps Marketplace
         id: publish
-        env:
-          MARKETPLACE_TOKEN: ${{ secrets.MARKETPLACE_TOKEN }}
         run: |
           VERSION=$(node -p "require('./vss-extension.json').version")
           VSIX="RobBos.GHAzDoWidget-${VERSION}.vsix"
-          echo "Publishing $VSIX"
-          npx tfx extension publish --vsix "$VSIX" \
-            --service-url https://marketplace.visualstudio.com \
-            --token "$MARKETPLACE_TOKEN"
+          PUBLISHER=$(node -p "require('./vss-extension.json').publisher")
+          echo "Publishing $VSIX as publisher $PUBLISHER"
+          bash .github/workflows/scripts/publish-marketplace.sh "$VSIX" "$PUBLISHER"
           echo "vsix-file-name=$VSIX" >> "$GITHUB_OUTPUT"
 
       - name: Print published VSIX
