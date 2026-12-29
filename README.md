@@ -49,8 +49,12 @@ The workflow will pick up the version from `vss-extension.json` and publish the 
 
 ### Prerequisites (one-time setup)
 
-Add a `MARKETPLACE_TOKEN` secret to this repository containing an Azure DevOps PAT with the **`Marketplace (Acquire)`** and **`Marketplace (Publish)`** scopes.  
-Create a PAT at: https://dev.azure.com/_usersSettings/tokens
+Releases use **Marketplace Trusted Publishing (OIDC)** — no PAT is needed for the publish step in `release.yml`. You need to configure a Trusted Publishing policy for the **RobBos** publisher in the [Marketplace publisher management portal](https://marketplace.visualstudio.com/manage) that trusts:
+
+- Repository: `rajbos/GHAzDo-widget`
+- Workflow file: `.github/workflows/release.yml`
+
+A `MARKETPLACE_TOKEN` secret (Azure DevOps PAT with **`Marketplace (Acquire)`** scope) is still needed for `.github/workflows/handle-versioning-across-branches.yml`, which reads extension version info from the marketplace. Create a PAT at: https://dev.azure.com/_usersSettings/tokens
 
 ## How to build the package locally
 
